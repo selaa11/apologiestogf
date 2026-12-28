@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>For My Sweet Soknaa ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #fff0f6 0%, #fde2e4 35%, #f3e8ff 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #543e4f;
+      padding: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Tap anywhere heart pop */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      z-index: 999;
+      animation: popUp 0.9s ease-out forwards;
+    }
+
+    @keyframes popUp {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      50% { transform: translate(-50%, -90px) scale(1.3); opacity: 0.95; }
+      100% { transform: translate(-50%, -140px) scale(0.8); opacity: 0; }
+    }
+
+    /* Main phone-style chat card */
+    .app {
+      width: 100%;
+      max-width: 420px;
+      height: 86vh;
+      max-height: 700px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(212, 140, 175, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(255,240,246,0.9), rgba(252,231,243,0.85));
+      border-bottom: 1px solid rgba(244, 114, 182, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbcfe8, #f472b6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(244, 114, 182, 0.35);
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #422b3d;
+      font-weight: 600;
+    }
+
+    .sub {
+      font-size: 0.78rem;
+      color: #a9708e;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #ec4899;
+      border-radius: 50%;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hug-counter {
+      background: #fff;
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d65a96;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+
+    .hug-counter:active {
+      transform: scale(0.92);
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1;
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .chat-area::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.25);
+      border-radius: 10px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 11px 15px;
+      border-radius: 20px;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      animation: slideIn 0.35s ease forwards;
+      word-wrap: break-word;
+    }
+
+    .msg.me {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid rgba(244, 114, 182, 0.15);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 4px 12px rgba(190, 140, 165, 0.1);
+    }
+
+    .msg.her {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #f9a8d4, #f472b6);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.28);
+      font-weight: 600;
+    }
+
+    .msg.special {
+      align-self: center;
+      background: linear-gradient(135deg, #fff5f8, #fce7f3);
+      border: 1.5px dashed #f472b6;
+      border-radius: 18px;
+      text-align: center;
+      max-width: 92%;
+      padding: 14px 16px;
+      color: #6c3b55;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Typing dots */
+    .typing {
+      display: none;
+      align-self: flex-start;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 20px;
+      border-bottom-left-radius: 6px;
+      gap: 4px;
+      border: 1px solid rgba(244, 114, 182, 0.15);
+    }
+
+    .typing span {
+      width: 6px;
+      height: 6px;
+      background: #f4a4c8;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* Bottom Interactive Controls */
+    .controls {
+      padding: 14px 16px 18px;
+      background: rgba(255, 250, 252, 0.92);
+      border-top: 1px solid rgba(244, 114, 182, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 76px;
+      justify-content: center;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .reply-btn {
+      border: none;
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .reply-btn.soft {
+      background: #fff;
+      color: #9e4c76;
+      border: 1.5px solid #f9a8d4;
+      box-shadow: 0 4px 10px rgba(244, 114, 182, 0.12);
+    }
+
+    .reply-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Hold-for-hug meter */
+    .hug-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hug-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hug-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f9a8d4, #ec4899);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    .hold-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f472b6, #e11d74);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    .hold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #b78ca1;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="header">
+      <div class="profile">
+        <div class="avatar">🧸</div>
+        <div>
+          <div class="name">Soknaa ♡</div>
+          <div class="sub"><span class="dot"></span><span id="statusText">sending soft love...</span></div>
+        </div>
+      </div>
+      <div class="hug-counter" id="loveBtn" title="Tap to send me a tiny heart">
+        ♡ <span id="heartCount">0</span>
+      </div>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <div class="typing" id="typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="btn-row" id="btnRow"></div>
+
+      <div class="hug-box" id="hugBox">
+        <div class="hug-bar-bg"><div class="hug-bar-fill" id="hugFill"></div></div>
+        <button class="hold-btn" id="holdHugBtn">Press & hold to send a warm hug 🤍</button>
+      </div>
+      <div class="hint">psst... tap anywhere on the screen for hearts ♡</div>
+    </div>
+  </div>
+
+  <script>
+    const chatArea = document.getElementById("chatArea");
+    const typing = document.getElementById("typing");
+    const btnRow = document.getElementById("btnRow");
+    const hugBox = document.getElementById("hugBox");
+    const hugFill = document.getElementById("hugFill");
+    const holdHugBtn = document.getElementById("holdHugBtn");
+    const statusText = document.getElementById("statusText");
+    const heartCountEl = document.getElementById("heartCount");
+    const loveBtn = document.getElementById("loveBtn");
+
+    let heartCount = 0;
+
+    // Tap anywhere for cute floating hearts
+    document.addEventListener("pointerdown", (e) => {
+      spawnHeart(e.clientX, e.clientY);
+    });
+
+    loveBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      heartCount++;
+      heartCountEl.textContent = heartCount;
+      const rect = loveBtn.getBoundingClientRect();
+      spawnHeart(rect.left + rect.width / 2, rect.top);
+    });
+
+    function spawnHeart(x, y) {
+      const emojis = ["♡", "♥", "🌸", "✨", "🤍"];
+      const el = document.createElement("span");
+      el.className = "pop-heart";
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function scrollBottom() {
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function addMessage(text, type = "me") {
+      const div = document.createElement("div");
+      div.className = "msg " + type;
+      div.innerHTML = text;
+      chatArea.insertBefore(div, typing);
+      scrollBottom();
+    }
+
+    async function botSay(text, delay = 1100, type = "me") {
+      typing.style.display = "flex";
+      scrollBottom();
+      await new Promise(r => setTimeout(r, delay));
+      typing.style.display = "none";
+      addMessage(text, type);
+      await new Promise(r => setTimeout(r, 300));
+    }
+
+    function setButtons(options) {
+      btnRow.innerHTML = "";
+      options.forEach(opt => {
+        const b = document.createElement("button");
+        b.className = "reply-btn" + (opt.soft ? " soft" : "");
+        b.textContent = opt.label;
+        b.onclick = () => {
+          btnRow.innerHTML = "";
+          addMessage(opt.replyText || opt.label, "her");
+          opt.next();
+        };
+        btnRow.appendChild(b);
+      });
+    }
+
+    // Conversation flow
+    async function startChat() {
+      await botSay("Hey baby... Soknaa 🥺", 900);
+      await botSay("Can I borrow one tiny minute of your heart?", 1300);
+
+      setButtons([
+        {
+          label: "Okay, go ahead 💭",
+          next: step2
+        },
+        {
+          label: "I'm still pouting 😤",
+          soft: true,
+          next: async () => {
+            await botSay("Aww I deserve that pout... I'm really sorry, my love.", 1200);
+            await botSay("Even when you're mad at me, you're still my favorite person.", 1400);
+            step2();
+          }
+        }
+      ]);
+    }
+
+    async function step2() {
+      await botSay("I hate knowing I made you sad. I'm truly sorry for messing up and hurting your feelings.", 1500);
+      await botSay("You deserve softness, patience, and all the love in the world—especially from me.", 1600);
+
+      setButtons([
+        {
+          label: "Promise to be gentler? 🤍",
+          next: step3
+        },
+        {
+          label: "Say it sweeter 🥺",
+          soft: true,
+          next: async () => {
+            await botSay("I'm so, so sorry, my sweet Soknaa. If I could teleport right now, I'd hold you tight and wipe every sad thought away. ♡", 1700, "special");
+            step3();
+          }
+        }
+      ]);
+    }
+
+    async function step3() {
+      await botSay("I promise. I'll listen better, be softer with your heart, and never stop trying to make you smile.", 1500);
+      await botSay("Before we finish... can you press and hold the button below to send me a warm hug?", 1400);
+      statusText.textContent = "waiting for your hug...";
+      hugBox.style.display = "flex";
+    }
+
+    // Hold for hug logic
+    let hugProgress = 0;
+    let hugInterval = null;
+    let hugDone = false;
+
+    function startHug(e) {
+      e.preventDefault();
+      if (hugDone) return;
+      clearInterval(hugInterval);
+      hugInterval = setInterval(() => {
+        hugProgress = Math.min(100, hugProgress + 2.5);
+        hugFill.style.width = hugProgress + "%";
+
+        if (Math.random() < 0.35) {
+          const rect = holdHugBtn.getBoundingClientRect();
+          spawnHeart(
+            rect.left + Math.random() * rect.width,
+            rect.top + Math.random() * 10
+          );
+        }
+
+        if (hugProgress >= 100) {
+          hugDone = true;
+          clearInterval(hugInterval);
+          hugComplete();
+        }
+      }, 30);
+    }
+
+    function stopHug() {
+      if (hugDone) return;
+      clearInterval(hugInterval);
+      hugInterval = setInterval(() => {
+        hugProgress = Math.max(0, hugProgress - 2);
+        hugFill.style.width = hugProgress + "%";
+        if (hugProgress <= 0) clearInterval(hugInterval);
+      }, 30);
+    }
+
+    holdHugBtn.addEventListener("mousedown", startHug);
+    holdHugBtn.addEventListener("touchstart", startHug);
+    window.addEventListener("mouseup", stopHug);
+    window.addEventListener("touchend", stopHug);
+
+    async function hugComplete() {
+      hugBox.style.display = "none";
+      statusText.textContent = "hug received! ♡";
+      addMessage("Sending you a big warm hug 🤗🤍", "her");
+
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          spawnHeart(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.6);
+        }, i * 100);
+      }
+
+      await botSay("Mmm... best hug ever. Thank you for forgiving me, Soknaa. 🤍", 1200);
+      await botSay("“I love you more than any silly mistake. You're my home.” — Forever yours. ♡", 1500, "special");
+      
+      setButtons([
+        {
+          label: "Call me now 📞♡",
+          next: async () => {
+            await botSay("Calling my favorite girl right now... 🥺💕", 900);
+            btnRow.innerHTML = "";
+          }
+        },
+        {
+          label: "Text me sweet things 💬",
+          soft: true,
+          next: async () => {
+            await botSay("Check your real chat, baby—I'm coming to spoil you with love! 🌸", 900);
+            btnRow.innerHTML = "";
+          }
+        }
+      ]);
+    }
+
+    startChat();
+  </script>
+</body>
+</html>
